@@ -21,7 +21,6 @@ struct SisCounts {
 
 struct SisSummary {
   double lambda1;
-  double transmissibility;
   double threshold_ratio;
   double prevalence;
   bool extinct;

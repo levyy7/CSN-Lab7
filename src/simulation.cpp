@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <sstream>
 
 namespace {
@@ -104,9 +105,9 @@ SisSummary summarize(const std::vector<SisCounts> &series, igraph_int_t n,
   SisSummary summary{};
   summary.lambda1 = lambda1;
 
-  const double denom = params.beta + params.gamma - params.beta * params.gamma;
-  summary.transmissibility = denom > 0.0 ? params.beta / denom : 0.0;
-  summary.threshold_ratio = lambda1 * summary.transmissibility;
+  summary.threshold_ratio = params.gamma > 0.0
+                                ? lambda1 * params.beta / params.gamma
+                                : std::numeric_limits<double>::infinity();
 
   const int window_start = params.steps / 2;
   double infected_sum = 0.0;
@@ -137,13 +138,13 @@ void write_series(std::ostream &out, const RunInfo &info,
 }
 
 void write_summary_header(std::ostream &out) {
-  out << "model,N,M,p0,beta,gamma,run,lambda1,transmissibility,"
-         "threshold_ratio,prevalence,extinct\n";
+  out << "model,N,M,p0,beta,gamma,run,lambda1,threshold_ratio,prevalence,"
+         "extinct\n";
 }
 
 void write_summary(std::ostream &out, const RunInfo &info,
                    const SisSummary &summary) {
   out << run_prefix(info) << ',' << summary.lambda1 << ','
-      << summary.transmissibility << ',' << summary.threshold_ratio << ','
+      << summary.threshold_ratio << ','
       << summary.prevalence << ',' << (summary.extinct ? 1 : 0) << '\n';
 }

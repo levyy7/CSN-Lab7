@@ -147,7 +147,7 @@ int main(int argc, char **argv) {
 
   std::printf("\nWritten: %s_series.csv, %s_summary.csv\n", out.c_str(),
               out.c_str());
-  std::printf("threshold_ratio = lambda1 * T, T = beta / (beta + gamma - beta*gamma); "
-              "the SIS threshold is at threshold_ratio = 1.\n");
+  std::printf("threshold_ratio = lambda1 * beta / gamma; the SIS threshold is "
+              "at threshold_ratio = 1.\n");
   return 0;
 }

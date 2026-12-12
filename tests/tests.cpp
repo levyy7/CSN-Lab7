@@ -135,11 +135,10 @@ TEST_CASE("summary metrics are computed from a run") {
       {0, 8, 2}, {1, 6, 4}, {2, 4, 6}, {3, 4, 6}, {4, 4, 6},
   };
 
-  const SisSummary s = summarize(series, 10, 4.0, params);
+  const SisSummary s = summarize(series, 10, 3.0, params);
 
-  CHECK_THAT(s.transmissibility, Catch::Matchers::WithinAbs(0.05 / 0.24, 1e-9));
   CHECK_THAT(s.threshold_ratio,
-             Catch::Matchers::WithinAbs(4.0 * 0.05 / 0.24, 1e-9));
+             Catch::Matchers::WithinAbs(3.0 * 0.05 / 0.2, 1e-9));
   CHECK_THAT(s.prevalence, Catch::Matchers::WithinAbs(0.6, 1e-9));
   CHECK_FALSE(s.extinct);
 }
