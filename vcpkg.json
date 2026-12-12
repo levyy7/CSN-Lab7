@@ -1,6 +1,7 @@
 {
   "dependencies": [
     "cli11",
-    "igraph"
+    "igraph",
+    "catch2"
   ]
 }
